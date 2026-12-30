@@ -1,0 +1,292 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{23,71,101}
+\hypersetup{colorlinks,allcolors=ink,pdfauthor={Abhimanyu Banerjee},pdfcreator={},pdfproducer={},
+pdftitle={A faithful five-chromatic unit-distance graph on 418 points}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\G}{G_{418}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{\vspace{-1cm}\bfseries A faithful five-chromatic unit-distance\\graph on 418 points}
+\author{Abhimanyu Banerjee\\[3pt]
+\small\href{mailto:abhimanyusid@gmail.com}{\texttt{abhimanyusid@gmail.com}}}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a five-chromatic unit-distance graph in the Euclidean plane
+on 418 vertices, the smallest known to us as of 28 December 2026.
+This improves on Joshua Wicoff's 439-vertex construction by 21 vertices.
+The graph contains all 2,072 unit pairs among the points. Exact arithmetic
+in the 21st cyclotomic field verifies every pairwise distance test.
+A branching certificate rules out four colors, and explicit colorings
+show that deleting any vertex reduces the chromatic number to four.
+We also exhibit a four-colorable additive subgroup containing 411 of
+the points.
+\end{abstract}
+
+\section{How few points force a fifth color?}
+Color the plane so that two points exactly one unit apart always receive
+different colors. The Hadwiger--Nelson problem asks how many colors are needed. In 2018, de Grey~\cite{grey}
+showed that four cannot suffice. His proof gave 1,581 points on which
+every four-coloring fails. This raises a finite question. How small can
+such an obstruction be?
+
+For a finite set $P$ in the plane, join two points if and only if they
+are one unit apart. The resulting graph $G(P)$ is called \emph{faithful}
+because it includes every unit pair. Write $n_5$ for the smallest size
+of a set $P$ with $\chi(G(P))=5$.
+
+One way to find a smaller example is to ask which points a proof actually
+uses. Heule~\cite{heule} shortened logical proofs that four colors fail
+and obtained several 553-vertex graphs. Parts~\cite{parts} developed a
+general method for shrinking a graph while preserving a chosen property,
+reaching 509 vertices. The choice of starting configuration also matters.
+Heule and Przybocki~\cite{hp} started with two seven-pointed stars, grew
+a larger graph, and extracted a 449-vertex example.
+
+Wicoff~\cite[Section~2]{wic} made a particularly small change to
+deNeve's 440-point set~\cite{dene}. He kept 429 points and replaced the
+other eleven with ten. Each new point was the reflection of an old point
+through the midpoint of two others. This exchange gave 439 points.
+
+\begin{theorem}\label{main}
+Let $\zeta=\exp(2\pi i/21)$. There is a set $P\subset\frac17\Z[\zeta]$
+of 418 distinct points for which $\G=G(P)$ has 2,072 edges and
+\[
+ \chi(\G)=5,\qquad \chi(\G-v)=4\quad\text{for every }v\in P.
+\]
+\end{theorem}
+
+Thus $n_5\le418$, a reduction of 21 points from Wicoff's bound.
+Why not simply delete 21 points from his set? Wicoff proved that deleting
+\emph{any one} of his points leaves a four-colorable graph~\cite[Section~1]{wic}.
+The same coloring works after further deletions. Our set therefore cannot
+be a subset of his, even after a rigid motion. Theorem~\ref{main} gives
+the same deletion property for $\G$, called \emph{vertex-criticality}.
+The minimum possible order remains open.
+
+\newpage
+\section{Coordinates and the unit-distance test}
+Identify the plane with $\mathbb C$. Wicoff writes his coordinates using
+$\eta=\exp(2\pi i/42)$~\cite[Section~2]{wic}. We use $\zeta=\exp(2\pi i/21)$.
+These choices give the same field, since
+\[
+ \eta^2=\zeta,\qquad \eta=-\zeta^{11},\qquad
+ \mathbb Q(\eta)=\mathbb Q(\zeta).
+\]
+This also explains the similar polynomials. Negating a primitive 21st
+root gives a primitive 42nd root, so $\Phi_{42}(x)=\Phi_{21}(-x)$.
+The two descriptions give us the same arithmetic for testing distances.
+What changes is the set of points on which we perform the test.
+
+Row $i$ of the array
+\texttt{points} in \texttt{data/points.json} gives the twelve integers
+$a_{ik}$ defining
+\[
+ p_i=\frac17\sum_{k=0}^{11}a_{ik}\zeta^k,\qquad 0\le i<418.
+\]
+The polynomial
+$\Phi_{21}(x)=x^{12}-x^{11}+x^9-x^8+x^6-x^4+x^3-x+1$
+is the minimal polynomial of $\zeta$. Hence distinct rows give distinct
+points. For $i<j$, put $D(x)=\sum_{k=0}^{11}(a_{ik}-a_{jk})x^k$.
+To test a distance, multiply the difference by its complex conjugate.
+Since $\overline\zeta=\zeta^{20}$ and the denominator is seven, we obtain
+\[
+ \lvert p_i-p_j\rvert=1
+ \quad\Longleftrightarrow\quad
+ D(x)D(x^{20})\equiv49\pmod{\Phi_{21}(x)}.
+\]
+The checker first reduces exponents modulo 21, then divides by the monic
+polynomial $\Phi_{21}$. All 418 rows are distinct. Of the $\binom{418}2=
+87{,}153$ pairs, exactly 2,072 pass the test. The resulting sorted list
+agrees byte for byte with \texttt{data/edges.txt}.
+
+\begin{center}
+\includegraphics[width=.68\linewidth]{../figures/G418.pdf}
+\par\smallskip
+\begin{minipage}{.96\linewidth}\small
+\refstepcounter{figure}\textbf{Figure \thefigure.} Straight-line drawing
+of $\G$ with the supplied five-coloring. Each segment has length one
+in the coordinate system of the construction. Crossings do not add vertices.
+\end{minipage}
+\end{center}
+
+\newpage
+\section{Proof of Theorem~\ref{main}}
+A proposed coloring is easy to check, one edge at a time. The harder
+part is to rule out \emph{every} four-coloring. As in Wicoff's
+certificate~\cite{wic}, the file records where to branch, and the
+checker reconstructs the available choices. In our case the checker
+also solves the remaining search problems at the leaves.
+
+\begin{proof}
+Section~2 establishes the geometric assertions. Reading
+\texttt{coloring5.txt} in vertex order gives five classes of sizes
+89, 91, 84, 74 and 80. Checking all 2,072 edges shows that each has
+differently colored endpoints. Thus $\chi(\G)\le5$.
+
+For the opposite inequality, suppose that four colors are available.
+Vertices 181, 332 and 387 form a triangle. Permuting color names allows us
+to assign them colors 0, 1 and 2 in this order. Each vertex initially has
+all four colors available. Whenever a vertex receives a color, remove that
+color from every neighbor's domain. A singleton domain forces its unique
+color. Repeat until no further assignment is forced or some domain is
+empty. Each removal preserves every possible extension of the assignments.
+
+The file \texttt{cert.txt} starts with the ordered triangle and encodes a
+tree in preorder. The checker interprets the remaining records as follows.
+\begin{description}
+\item[\texttt{N v}] Split on vertex $v$. Visit one child for each available
+color, in increasing order, restoring the parent state after each child.
+\item[\texttt{C}] Check that propagation has produced an empty domain.
+\item[\texttt{L k}] Search the residual problem exhaustively. The integer
+$k$ is a hint and plays no role in acceptance.
+\end{description}
+The residual search chooses a vertex with the smallest nonsingleton
+domain and tries every remaining color. Each branch fixes a further
+vertex, so the search terminates. A complete consistent assignment would
+give a four-coloring and cause the checker to reject the refutation.
+
+The replay consumed the entire file. It checked 35,011 splits and 168
+immediate contradictions and exhausted all 51,475 residual problems in
+161,901,878 search nodes. None admitted a coloring. Induction from the
+leaves to the root excludes every four-coloring, proving $\chi(\G)=5$.
+
+Finally, row $v$ of \texttt{criticality\_table.txt} gives a four-coloring
+of $\G-v$. Each of the 418 rows passes every surviving edge constraint.
+If $\G-v$ admitted three colors, a fourth color at $v$ would color $\G$.
+Consequently $\chi(\G-v)=4$ for every $v$.
+\end{proof}
+
+\paragraph{A second check of criticality.}
+Each of 1,836 assignments in \texttt{edge\_witness.txt} has exactly one
+monochromatic edge. Deleting either endpoint removes that conflict.
+Together the endpoints cover all 418 vertices. This also certifies
+four-colorability after deleting any one vertex.
+
+\newpage
+\section{A four-colorable subgroup}
+Of the 418 points, 411 lie in a single set that we can color by a
+simple parity rule. The rule works even if we include every point
+of an infinite additive subgroup. To locate the seven exceptions,
+we first assign each point a residue modulo seven.
+
+Put $t=\zeta^3$, $\omega=\zeta^7$, $\mathcal O=\Z[\zeta]=\Z[\omega,t]$
+and $M=(1-t)^{-1}\mathcal O$. Here $\zeta=\omega t^5$. Multiplication by
+$1-t$ sends each listed point into $\mathcal O$, as checked by reducing
+its numerator and testing divisibility by seven. Define
+\[
+ \rho\left(\frac{a}{1-t}\right)=a\big|_{t=1,\,\omega=2}\pmod7,
+ \qquad L=\ker\rho .
+\]
+The substitutions satisfy $\Phi_7(1)=0$ and $\Phi_3(2)=0$ in $\F_7$.
+They define a homomorphism on $\mathcal O$ since the two cyclotomic
+relations give a basis of rank $6\cdot2=12$. The additive map $\rho$
+is onto since $\rho(1/(1-t))=1$. Thus $[M:L]=7$.
+
+\begin{proposition}
+The unit-distance graph on each coset of $L$ admits a four-coloring.
+\end{proposition}
+\begin{proof}
+Write $a=\sum_{j=0}^6 b_jt^j$ with $b_j=x_j+y_j\omega\in\Z[\omega]$.
+Subtracting a common coefficient makes $b_0=0$ and gives a unique
+representation since $[\mathbb Q(\omega,t):\mathbb Q(\omega)]=6$.
+For a unit step $a/(1-t)$ we have $a\bar a=2-t-t^{-1}$. Summing over
+the six embeddings fixing $\omega$ gives
+\[
+ \sum_{i<j}|b_i-b_j|^2
+ =7\sum_j|b_j|^2-\left|\sum_j b_j\right|^2=14.
+\]
+Indeed the six images of $t$ sum to $-1$. For any pair $i,j$, the two
+terms involving a third index $k$ contribute at least
+$\frac12|b_i-b_j|^2$. Including the pair itself gives
+$\frac72|b_i-b_j|^2\le14$. Taking $i=0$ yields
+$x_j^2-x_jy_j+y_j^2\le4$, so $|x_j|,|y_j|\le2$.
+
+The finite enumeration in \texttt{lattice.py} tries these coefficient
+pairs, pruning partial sums above 14. It tests $a\bar a=2-t-t^{-1}$
+by cyclic convolution modulo $t^7-1$ and reduction by $\Phi_7$.
+It finds 126 unit steps in $M$, of which 84 satisfy $\rho=0$.
+For $a/(1-t)\in L$, take the two parities
+\[
+ \big(x_1+x_2+y_2+x_3+x_5,\quad y_1+x_2+y_3+y_5\big)\pmod2 .
+\]
+The checker verifies that all 84 steps have nonzero image. Additivity
+therefore gives a proper coloring. Translation colors every coset.
+\end{proof}
+
+The checker also enumerates the ordered pairs of linear forms on the
+twelve coefficient bits. Exactly 252 pairs avoid zero on all 84 steps.
+Each has rank two since the graph contains a unit triangle in
+$\mathcal O\subset L$. The six invertible changes of output basis
+therefore give $252/6=42$ distinct coloring kernels.
+
+Among the 418 points, the residues $0,3,4,6$ occur 411, 1, 3 and 3 times,
+respectively. Exactly 32 edges join different cosets. Thus the 411 points
+of residue zero form an explicitly four-colorable induced subgraph.
+
+\newpage
+\section{Reproducing the computation}
+From the extracted archive, run \texttt{sh verify.sh} with Python 3.10
+or later and a C++17 compiler. This checks the manifest, derives the graph,
+verifies the colorings and subgroup calculation, and runs the complete
+tree replay. The shorter command \texttt{sh verify.sh quick} omits
+four-color exclusion. The archive README gives all optional commands.
+
+\begin{table}[h]
+\centering\small
+\caption{Checks on the graph reconstructed from the coordinates.}
+\medskip
+\begin{tabular}{@{}lr@{\qquad}lr@{}}
+\toprule
+Property & Value & Property & Value\\
+\midrule
+Degree range & 5--26 & Diameter & 5\\
+Degeneracy & 6 & Triangles & 462\\
+Clique number & 3 & Four-cycles & 2,153\\
+Cut vertices & 0 & Diamonds & 18\\
+Automorphism group order & 1 & Moser spindles & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Every four-cycle is a rhombus. The 18 diamonds are the four-cycles with
+a unit diagonal, equivalently two equilateral triangles sharing an edge.
+Color refinement separates all 418 vertices, so every automorphism fixes
+every vertex.
+
+\paragraph{Additional checks of four-color exclusion.}
+Three direct backtracking searches starting from disjoint triangles
+exhausted their search trees. A separate Boolean encoding uses one
+variable per vertex and color, exactly one color per vertex, an exclusion
+clause per edge and color, and three fixed triangle colors. Its 11,217
+clauses were checked against the graph. For each of 4,096 partial
+assignments (cubes), a reverse unit propagation checker verified a
+refutation of the formula with that assignment imposed. It also verified
+a refutation after adjoining the negations of all cubes to the original
+formula. The latter check forces any solution into at least one cube,
+and the individual checks exclude every cube. The archive includes
+code to regenerate and check the proofs. The proof in Section~3 uses only the
+branching certificate for four-color exclusion.
+
+\paragraph{Research contributions.} Abhimanyu Banerjee directed the research. Multiple independent Claude Opus 5.6 agents conducted the research and verified the results. Astra 6.3 performed a second, independent verification.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{grey} A. D. N. J. de Grey, The chromatic number of the plane is at least 5 (2018). \arx{1804.02385}.
+\bibitem{heule} M. J. H. Heule, Computing small unit-distance graphs with chromatic number 5 (2018). \arx{1805.12181}.
+\bibitem{parts} J. Parts, Graph minimization, focusing on the example of 5-chromatic unit-distance graphs in the plane (2020). \arx{2010.12665}.
+\bibitem{hp} M. J. H. Heule and B. Przybocki, From two heptagrams to a 449-vertex 5-chromatic unit-distance graph (2026). \arx{2611.28518}.
+\bibitem{dene} E. deNeve, \href{https://github.com/numbersandcode/440-Vertex-Hadwiger-Nelson-5-Chromatic-Graph}{440-Vertex Hadwiger--Nelson 5-Chromatic Graph}, GitHub repository (2026).
+\bibitem{wic} J. Wicoff, \href{https://hexagonmath.org/2612.09079v1}{A faithful five-chromatic unit-distance graph on 439 points}, Hexagon, 2612.09079v1 (2026).
+\end{thebibliography}
+\endgroup
+\end{document}

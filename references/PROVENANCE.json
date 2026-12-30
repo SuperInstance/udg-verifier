@@ -1,0 +1,194 @@
+{
+  "discipline": "fetched, never vendored; references/ is gitignored; digests pinned here",
+  "fetched": "2026-12-30",
+  "outcomes": [
+    {
+      "bytes": 292462,
+      "id": "g418_paper_pdf",
+      "sha256": "edaafc88772481546a026cbc99e3ebf925ec4a683258cbdf6579cd239bd2189f",
+      "status": "on-disk (verified, not re-fetched)",
+      "url": "https://hexagonmath.org/pdf/2612.11008v1"
+    },
+    {
+      "bytes": 14485,
+      "id": "g418_source_zip",
+      "sha256": "0877115f761b278379c714b6419e577a59056423f85d6e4f18545a219922c2a0",
+      "status": "on-disk (verified, not re-fetched)",
+      "url": "https://hexagonmath.org/src/2612.11008v1"
+    },
+    {
+      "bytes": 768792,
+      "id": "g418_release_zip",
+      "sha256": "ee0c4f3a74a24f8ec29dd50a22a819052536807bca97b157125afe937f4b334c",
+      "status": "on-disk (verified, not re-fetched)",
+      "url": "https://github.com/manyu90/unit-distance-418/releases/download/v1.0/G418-v1.0.zip"
+    },
+    {
+      "bytes": 80,
+      "digest_matches_pin": null,
+      "id": "g418_release_sha256",
+      "licence": "n/a (checksum asset)",
+      "sha256": "09d647fe763d857c7e92b771dbe5b46a184ab65b2a2a86312dcf874ccbd03d6a",
+      "status": 200,
+      "stored": true,
+      "url": "https://github.com/manyu90/unit-distance-418/releases/download/v1.0/G418-v1.0.zip.sha256"
+    },
+    {
+      "bytes": 46958,
+      "error": null,
+      "id": "hexagon_landing",
+      "note": "licence evidence: CC0 1.0; author comment points at the GitHub release archive",
+      "sha256": "05fb3503cab5978d1acf2237858183b97be8e002608ab624a9f0b3a10ac4f086",
+      "status": 200,
+      "url": "https://hexagonmath.org/abs/2612.11008v1"
+    },
+    {
+      "bytes": 17090,
+      "error": null,
+      "id": "hexagon_files_listing",
+      "note": "main.tex downloadable; graph.pdf raw download withheld by file policy",
+      "sha256": "40c70dc086c08fb9f31007082d83790e744f4a399cc8a3a19fe6e27b3e968bd7",
+      "status": 200,
+      "url": "https://hexagonmath.org/src/2612.11008v1/files"
+    },
+    {
+      "bytes": 5432,
+      "error": null,
+      "id": "github_repo",
+      "note": "repo exists; license field null (no LICENSE file)",
+      "sha256": "6e64549c8c41cbdc3d99f917d35a41c62f390fddd1d18d5a4f9c80f515370920",
+      "status": 200,
+      "url": "https://api.github.com/repos/manyu90/unit-distance-418"
+    },
+    {
+      "bytes": 0,
+      "error": "HTTP Error 404: Not Found",
+      "id": "github_license_api",
+      "note": "HTTP 404 expected: no licence file",
+      "sha256": null,
+      "status": 404,
+      "url": "https://api.github.com/repos/manyu90/unit-distance-418/license"
+    },
+    {
+      "bytes": 59265,
+      "error": null,
+      "id": "mathworld_banerjee_graph",
+      "note": "418 vertices, 2072 edges, chi=5, vertex-critical, zeta_21 representation",
+      "sha256": "72823d0aec074da1ef6acbb3677431bc093fd9801ac14a9db94f83d3bdb7e216",
+      "status": 200,
+      "url": "https://mathworld.wolfram.com/BanerjeeGraph.html"
+    },
+    {
+      "bytes": 97426,
+      "error": null,
+      "id": "mathworld_hn",
+      "note": "state of the art 5 <= chi <= 7",
+      "sha256": "39bfd5ab314bd1add11f0c535bad21feec59045a6c28cfc961b2f2390c705f0b",
+      "status": 200,
+      "url": "https://mathworld.wolfram.com/Hadwiger-NelsonProblem.html"
+    },
+    {
+      "bytes": 180004,
+      "error": null,
+      "id": "wikipedia_hn",
+      "note": "state of the art; OpenAI chi>=6 claim listed as unverified",
+      "sha256": "4d5ac9e2c7424ac690c4510da48fbabc419b02e75d9f02045f3374283e271ff3",
+      "status": 200,
+      "url": "https://en.wikipedia.org/wiki/Hadwiger%E2%80%93Nelson_problem"
+    },
+    {
+      "bytes": 38360,
+      "error": null,
+      "id": "arxiv_2611_28518",
+      "note": "Heule-Przybocki 449-vertex graph",
+      "sha256": "e52861e0b8944478b319691131d386af1721f254e9eb6fa76f7204b99ea57f1c",
+      "status": 200,
+      "url": "https://arxiv.org/abs/2611.28518"
+    },
+    {
+      "bytes": 368028,
+      "error": null,
+      "id": "hexagon_wicoff_pdf",
+      "note": "Wicoff 439-point construction (predecessor record)",
+      "sha256": "33dac98e5f152dd45943902a1606c09d58a028bf9dbd49b00fc7537137909496",
+      "status": 200,
+      "url": "https://hexagonmath.org/pdf/2612.09079v2"
+    },
+    {
+      "bytes": 88190,
+      "error": null,
+      "id": "wikipedia_golomb_graph",
+      "note": "10 vertices, 18 edges, chi=4, coordinates in Q[sqrt(33)]; NO explicit coordinates given",
+      "sha256": "e822bded6017e9f326d6b6cea49035c921170a526618315d86b65f68e30049ad",
+      "status": 200,
+      "url": "https://en.wikipedia.org/wiki/Golomb_graph"
+    },
+    {
+      "bytes": 128331,
+      "error": null,
+      "id": "wikipedia_moser_spindle",
+      "note": "construction: two 60/120 rhombi sharing an acute vertex; 11 edges",
+      "sha256": "b9534be73a5243cbd9d9cc9c402824451ba0fdb600ff4eba7524c6e51506678d",
+      "status": 200,
+      "url": "https://en.wikipedia.org/wiki/Moser_spindle"
+    },
+    {
+      "bytes": 92082,
+      "error": null,
+      "id": "mathworld_moser_spindle",
+      "note": "chi=4 (Read and Wilson 1998 p.187); NO explicit coordinates given",
+      "sha256": "b10b9a88279e5cd844cd5b4e5892c0ad482142db9b8f6f1c6adb10bde80aaf0f",
+      "status": 200,
+      "url": "https://mathworld.wolfram.com/MoserSpindle.html"
+    },
+    {
+      "bytes": 0,
+      "error": "HTTP Error 503: Service Unavailable",
+      "id": "wolfram_demo_root33",
+      "note": "FETCH GAP: HTTP 503 'Scheduled Upgrade' (JS-gated app); web.archive.org returns the JS shell only",
+      "sha256": null,
+      "status": 503,
+      "url": "https://demonstrations.wolfram.com/MoserSpindlesGolombGraphsAndRoot33/"
+    },
+    {
+      "bytes": 4194,
+      "error": null,
+      "id": "cratesio_cyclotomic_exact",
+      "note": "kernel dependency exists at 0.1.0",
+      "sha256": "65b5c74d7fbfb1096591a1c0117466febf26f638aea1aef50b3629f6bfa16dd6",
+      "status": 200,
+      "url": "https://crates.io/api/v1/crates/cyclotomic-exact"
+    },
+    {
+      "files": {
+        "data/cert.txt": {
+          "actual": "9779282efd058afb8f2d392a7f82944dc7387aec119e0475c29fcbc50df24a84",
+          "match": true,
+          "pin": "9779282efd058afb8f2d392a7f82944dc7387aec119e0475c29fcbc50df24a84"
+        },
+        "data/coloring5.txt": {
+          "actual": "180dc99fb46176fbda9ba373aeac9bdc4b53dd47946cd1476115562a1bb3f38d",
+          "match": true,
+          "pin": "180dc99fb46176fbda9ba373aeac9bdc4b53dd47946cd1476115562a1bb3f38d"
+        },
+        "data/edges.txt": {
+          "actual": "e55cee824926b3f407f45996b7e7a0e06c7ebbab387b39231da6cdf24725e7b2",
+          "match": true,
+          "pin": "e55cee824926b3f407f45996b7e7a0e06c7ebbab387b39231da6cdf24725e7b2"
+        },
+        "data/points.json": {
+          "actual": "cb7125fdf5eb7e50188bf4c7a215fb1d0086ed2878aeed76c0ac1c12e312bc64",
+          "match": true,
+          "pin": "cb7125fdf5eb7e50188bf4c7a215fb1d0086ed2878aeed76c0ac1c12e312bc64"
+        },
+        "data/raw.json": {
+          "actual": "26da3d4ca26001649c82d4e6da47647fa854570ad00775eb184ff38051fa983d",
+          "match": true,
+          "pin": "26da3d4ca26001649c82d4e6da47647fa854570ad00775eb184ff38051fa983d"
+        }
+      },
+      "id": "archive_pin_check"
+    }
+  ],
+  "user_agent": "udg-verifier-lane/0.1 (research fetch)"
+}

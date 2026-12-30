@@ -1,0 +1,19 @@
+[package]
+name = "udg-verifier"
+version = "0.1.1"
+edition = "2021"
+rust-version = "1.70"
+description = "Drift-free unit-distance graph verifier: exact Q(zeta_n) decisions via cyclotomic-exact, byte-exact certificate comparison, MAV2-pinned reports. Verification, not discovery."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/SuperInstance/udg-verifier"
+readme = "README.md"
+keywords = ["unit-distance", "hadwiger-nelson", "graph-verification", "cyclotomic", "exact-arithmetic"]
+categories = ["mathematics"]
+
+[dependencies]
+# The single dependency, pinned by version (house rule: our own kernel crate,
+# published as cyclotomic-exact 0.1.0; caret range per Cargo semantics).
+cyclotomic-exact = "0.1.0"
+
+[profile.test]
+opt-level = 2

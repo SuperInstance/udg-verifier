@@ -1,0 +1,6 @@
+MAV2
+# kernel dependency: cyclotomic-exact ^0.1.0 (crates.io, by version; no local artifact)
+# coordinate field description: z=exp(2 pi i/21), point=sum a_k z^k /7
+manifest udg-verifier@0.1.0
+schema udg-verifier/report/v1
+provides udg-verifier@0.1.0 artifact udg-report.txt sha256 ca87ee2e9ee88f15231eb414ac59c67020069bf25df6693d0e4cba71d85b39c7 schema udg-verifier/report/v1
