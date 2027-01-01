@@ -124,7 +124,7 @@ those; this crate checks geometry only and claims no chi.
 Packaging and metadata only. `src/`, `tests/`, and `README.md` are
 byte-identical to published 0.1.1. PRE-REGISTRATION sha256
 `214cdcbf5e7caaaa538bd976e55e06f99202ce807189580b8ad873421f67a5f6`.
-No new kills. Nothing published.
+No new kills. Nothing published in that packaging session. Subsequently published on crates.io (max 0.1.2 at this prose correction).
 
 - Added `LICENSE-MIT` and `LICENSE-APACHE`.
 - Added `homepage = "https://crates.io/crates/udg-verifier"`.

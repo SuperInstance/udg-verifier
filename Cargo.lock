@@ -10,7 +10,7 @@ checksum = "2e45975c89c3aff023b0d357560b234d54cc95a0f3421f37ff58a978d87d6c3d"
 
 [[package]]
 name = "udg-verifier"
-version = "0.1.2"
+version = "0.1.3"
 dependencies = [
  "cyclotomic-exact",
 ]
