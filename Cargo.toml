@@ -13,7 +13,7 @@
 edition = "2021"
 rust-version = "1.70"
 name = "udg-verifier"
-version = "0.1.1"
+version = "0.1.2"
 build = false
 autolib = false
 autobins = false
@@ -21,6 +21,8 @@ autoexamples = false
 autotests = false
 autobenches = false
 description = "Drift-free unit-distance graph verifier: exact Q(zeta_n) decisions via cyclotomic-exact, byte-exact certificate comparison, MAV2-pinned reports. Verification, not discovery."
+homepage = "https://crates.io/crates/udg-verifier"
+documentation = "https://docs.rs/udg-verifier"
 readme = "README.md"
 keywords = [
     "unit-distance",

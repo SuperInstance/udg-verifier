@@ -2,8 +2,10 @@
 
 Date: 2026-12-30. Lane: Hadwiger-Nelson program, second artifact of the order
 `cyclotomic-exact -> udg-verifier` (`.research-cache/clay-ns/qwen2/FAMILIES.md`
-section 1). Scope lived entirely under `breakthroughs/rnd/udg-verifier/`;
-publish = false (Cargo.toml); no git remotes touched; no /tmp usage.
+section 1). Scope lived entirely under `breakthroughs/rnd/udg-verifier/`.
+The 2026-12-30 build record set `publish = false` in Cargo.toml; no git
+remotes were touched; no /tmp usage. The crate was later published to
+crates.io as 0.1.0 and 0.1.1.
 
 ## Asked vs measured
 
@@ -27,7 +29,7 @@ cargo fmt --check             -> clean
 #![forbid(unsafe_code)]       -> in src/lib.rs; grep unsafe: none
 [dependencies]                -> cyclotomic-exact = "0.1.0" ONLY (by version, crates.io; resolves)
 edition 2021, rust-version 1.70 -> set in Cargo.toml; verified above
-publish = false               -> set; no git remotes touched
+publish = false               -> set on the 2026-12-30 build record; later published as 0.1.0 and 0.1.1
 CLI end-to-end on G418        -> verdict ALL-UNIT-DISTANCE, 2072/2072 unit-exact,
                                  report sha256 ca87ee2e9ee88f15231eb414ac59c67020069bf25df6693d0e4cba71d85b39c7,
                                  MAV2 manifest pin == sha256sum of the written report file
@@ -116,3 +118,36 @@ those; this crate checks geometry only and claims no chi.
    from crates.io by version with zero path dependencies, and n=132
    (degree-40 Phi_132) works within v0.1's checked arithmetic — the kernel's
    "modest n" honesty held at 132.
+
+## 0.1.2 packaging addendum (2027-01-01)
+
+Packaging and metadata only. `src/`, `tests/`, and `README.md` are
+byte-identical to published 0.1.1. PRE-REGISTRATION sha256
+`214cdcbf5e7caaaa538bd976e55e06f99202ce807189580b8ad873421f67a5f6`.
+No new kills. Nothing published.
+
+- Added `LICENSE-MIT` and `LICENSE-APACHE`.
+- Added `homepage = "https://crates.io/crates/udg-verifier"`.
+- Added `documentation = "https://docs.rs/udg-verifier"`.
+- Version 0.1.1 -> 0.1.2. `cyclotomic-exact` stays 0.1.0.
+- The two `publish = false` lines above now record the 2026-12-30 build
+  history and the later crates.io publication of 0.1.0 and 0.1.1.
+
+Re-measured gates [measured]:
+
+| gate | result |
+|---|---|
+| published 0.1.1 `cargo test --locked` stable | 13/13 (3 lib + 2 golden + 8 property) |
+| published 0.1.1 `cargo +1.70.0 test --locked` | 13/13 |
+| candidate 0.1.2 `cargo test --locked` stable | 13/13 |
+| candidate 0.1.2 `cargo +1.70.0 test --locked` | 13/13 |
+| candidate clippy 1.101 `--all-targets -- -D warnings` | clean |
+| candidate `cargo fmt --check` | clean |
+
+Golden report sha256 stayed
+`ca87ee2e9ee88f15231eb414ac59c67020069bf25df6693d0e4cba71d85b39c7`.
+The report renderer and CLI still print `udg-verifier@0.1.0`; those bytes
+are pinned by the golden and were not changed. README rust fence is not
+included by `lib.rs`; that doctest gap stays [design]. crates.io reverse
+dependencies: 0/0 at the freeze fetch.
+
