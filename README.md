@@ -147,3 +147,7 @@ interval core.
 - MAV2 emission covers `provides` records for this crate's artifacts; the
   kernel dependency is pinned by version in Cargo.toml, not as a `requires`
   edge (no local artifact to pin).
+
+## License
+
+MIT OR Apache-2.0 — see [`LICENSE-MIT`](LICENSE-MIT) and [`LICENSE-APACHE`](LICENSE-APACHE).
